@@ -5,6 +5,7 @@ import { useRoutines } from "../../api/useRoutines";
 import { useAuth } from "../../auth/AuthProvider";
 import { useNotifications } from "../../notifications/NotificationsProvider";
 import { FinanceChart } from "./FinanceChart";
+import { HealthChart } from "./HealthChart";
 import { StatCard } from "./StatCard";
 import { NotificationRow, UpcomingRoutineRow } from "./ActivityRows";
 import "./Dashboard.css";
@@ -25,6 +26,7 @@ export function Dashboard() {
   const { notifications, unreadCount } = useNotifications();
   const { user } = useAuth();
   const financeModule = modules.find((m) => m.slug === "financeiro");
+  const healthModule = modules.find((m) => m.slug === "vida-saudavel");
   const firstName = user?.fullName.split(" ")[0];
 
   const activeRoutines = routines.filter((r) => r.status === "Active");
@@ -78,6 +80,22 @@ export function Dashboard() {
           <FinanceChart moduleId={financeModule.id} />
         ) : (
           <p className="dashboard__hint">{modulesLoading ? "Carregando…" : "Módulo Financeiro não encontrado."}</p>
+        )}
+      </section>
+
+      <section className="dashboard__finance">
+        <div className="dashboard__section-header">
+          <h2>Vida Saudável</h2>
+          {healthModule && (
+            <Link to={`/modulos/${healthModule.slug}`} className="link-arrow">
+              Abrir módulo →
+            </Link>
+          )}
+        </div>
+        {healthModule ? (
+          <HealthChart moduleId={healthModule.id} />
+        ) : (
+          <p className="dashboard__hint">{modulesLoading ? "Carregando…" : "Módulo Vida Saudável não encontrado."}</p>
         )}
       </section>
 
