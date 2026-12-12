@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { dateControlEntriesApi, type MonthlyDashboard } from "../../api/client";
 import { formatCurrency } from "../modules/datecontrol/dateControlLabels";
 import "./FinanceChart.css";
+import "../../components/FilterTabs.css";
 
 type ChartKind = "line" | "bar" | "area";
 type SeriesKey = "paid" | "pending" | "overdue";
