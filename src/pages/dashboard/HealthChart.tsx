@@ -7,6 +7,7 @@ import type {
 } from "../../types";
 import { OCCURRENCE_STATUS_META } from "../modules/timecontrol/timeControlLabels";
 import "./HealthChart.css";
+import "../../components/FilterTabs.css";
 
 type StatusKey = TimeControlOccurrenceStatus;
 
